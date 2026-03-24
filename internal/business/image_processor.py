@@ -79,7 +79,7 @@ class ImageBatchProcessor:
         return img
 
     def resize_image(self, img_path, target_width=None, target_height=None, scale=None):
-        """缩放图片（保持比例）"""
+        """缩放图片"""
         try:
             img = Image.open(img_path)
             # 先校正方向
@@ -89,18 +89,20 @@ class ImageBatchProcessor:
             
             # 计算目标尺寸
             if scale is not None:
+                # 按比例缩放
                 new_width = int(original_width * scale)
                 new_height = int(original_height * scale)
             elif target_width and target_height:
-                # 按比例缩放，适应目标尺寸
-                ratio = min(target_width / original_width, target_height / original_height)
-                new_width = int(original_width * ratio)
-                new_height = int(original_height * ratio)
+                # 严格按照指定尺寸缩放（可能拉伸）
+                new_width = target_width
+                new_height = target_height
             elif target_width:
+                # 指定宽度，高度按比例计算
                 ratio = target_width / original_width
                 new_width = target_width
                 new_height = int(original_height * ratio)
             elif target_height:
+                # 指定高度，宽度按比例计算
                 ratio = target_height / original_height
                 new_width = int(original_width * ratio)
                 new_height = target_height
